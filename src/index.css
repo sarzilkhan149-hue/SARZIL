@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #070506;
+  --color-panel: #120c0e;
+  --color-line: #2a1a1e;
+  --color-accent: #e0202f;
+  --color-accent-light: #ff4a58;
+  --color-tx: #f4efef;
+  --color-mut: #a59a9c;
+  --color-hero-watermark: #1b0b0f;
+  --color-card-border: #4a1820;
+  --color-icon-bg: #2a0a10;
+  --color-contact-copy: #d9c8ca;
+
+  --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --font-sans: Manrope, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-tx);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.9;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent-light);
+    outline-offset: 3px;
+  }
+}
+
+.hero-bg {
+  background: radial-gradient(ellipse at 70% 40%, #3a0a10 0%, transparent 60%);
+}
+
+.portrait-mask {
+  -webkit-mask-image: linear-gradient(#000 80%, transparent);
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.project-thumb-1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  background:
+    radial-gradient(circle at 70% 25%, #e0202f 0 22%, transparent 23%),
+    linear-gradient(160deg, #2b0a10, #0b0506);
+}
+
+.project-thumb-2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  background: repeating-linear-gradient(135deg, #e0202f 0 14px, #0b0506 14px 40px);
+}
+
+.project-thumb-3::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  background: conic-gradient(from 200deg at 30% 70%, #e0202f, #2b0a10, #0b0506, #e0202f);
+}
+
+.contact-panel {
+  background: linear-gradient(135deg, #3a0a10, #12090b 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
